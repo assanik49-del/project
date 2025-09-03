@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфликт - это сигнал | Синяя презентация</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #013D85 0%, #001a3d 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .presentation-wrapper {
+            max-width: 100vw;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            padding: 0 60px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* Анимированный фон */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(1, 61, 133, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(1, 61, 133, 0.5) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(1, 61, 133, 0.4) 0%, transparent 50%);
+            opacity: 0.6;
+            animation: float-bg 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float-bg {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        /* Анимации появления - элементы видны сразу */
+        .fade-in {
+            opacity: 1;
+            animation: fadeInEffect 1s ease-out;
+        }
+
+        .slide-up {
+            opacity: 1;
+            transform: translateY(0);
+            animation: slideUpEffect 0.8s ease-out;
+        }
+
+        .slide-left {
+            opacity: 1;
+            transform: translateX(0);
+            animation: slideLeftEffect 0.8s ease-out;
+        }
+
+        .slide-right {
+            opacity: 1;
+            transform: translateX(0);
+            animation: slideRightEffect 0.8s ease-out;
+        }
+
+        .scale-in {
+            opacity: 1;
+            transform: scale(1);
+            animation: scaleInEffect 0.8s ease-out;
+        }
+
+        .bounce-in {
+            opacity: 1;
+            transform: scale(1);
+            animation: bounceInEffect 1s ease-out;
+        }
+
+        @keyframes fadeInEffect {
+            0% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUpEffect {
+            0% {
+                transform: translateY(30px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeftEffect {
+            0% {
+                transform: translateX(-30px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRightEffect {
+            0% {
+                transform: translateX(30px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleInEffect {
+            0% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceInEffect {
+            0% {
+                transform: scale(0.8);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Анимации с задержкой */
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        /* Исправление для анимированных элементов */
+        .fade-in, .slide-up, .slide-left, .slide-right, .scale-in, .bounce-in {
+            animation-fill-mode: both;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            z-index: 100;
+        }
+
+        /* Слайд 1 - Титульный */
+        .title-slide {
+            background: linear-gradient(135deg, #013D85 0%, #001a3d 100%);
+        }
+
+        .title-main {
+            font-size: clamp(60px, 12vw, 140px);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffffff, #b3d9ff, #013D85);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-text 3s ease infinite;
+        }
+
+        @keyframes gradient-text {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .title-subtitle {
+            font-size: clamp(18px, 3vw, 28px);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .title-icon {
+            font-size: clamp(80px, 15vw, 120px);
+            margin-bottom: 40px;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        /* Слайд 2 - Сигнал */
+        .signal-slide {
+            background: linear-gradient(135deg, #013D85 0%, #002a5c 100%);
+        }
+
+        .signal-title {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .notification-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: gentle-float 6s ease-in-out infinite;
+        }
+
+        @keyframes gentle-float {
+            0%, 100% {
+                transform: translateY(0px);
+                box-shadow: 0 10px 30px rgba(1, 61, 133, 0.2);
+            }
+            50% {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(1, 61, 133, 0.3);
+            }
+        }
+
+        .notification-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(1, 61, 133, 0.3);
+            animation-play-state: paused;
+        }
+
+        .notification-text {
+            font-size: clamp(20px, 4vw, 32px);
+            font-weight: 500;
+            color: #ffffff;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .signal-description {
+            font-size: clamp(16px, 2.5vw, 22px);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Слайд 3 - Проблемы */
+        .problems-slide {
+            background: linear-gradient(135deg, #013D85 0%, #001a3d 100%);
+        }
+
+        .problems-title {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            margin-bottom: 80px;
+            color: #fff;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: subtle-bounce 5s ease-in-out infinite;
+        }
+
+        .problem-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .problem-card:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        .problem-card:nth-child(3) {
+            animation-delay: 3s;
+        }
+
+        @keyframes subtle-bounce {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        .problem-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(1, 61, 133, 0.4);
+            animation-play-state: paused;
+        }
+
+        .problem-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffffff, #b3d9ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #013D85;
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            animation: icon-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes icon-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+            }
+        }
+
+        .problem-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .problem-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* Слайд 4 - Последствия */
+        .consequences-slide {
+            background: linear-gradient(135deg, #013D85 0%, #002a5c 100%);
+        }
+
+        .consequences-title {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #fff;
+        }
+
+        .consequences-flow {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .consequences-flow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2px;
+            height: 80%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.3), transparent);
+            z-index: 1;
+            animation: glow-line-vertical 2s ease-in-out infinite alternate;
+        }
+
+        .consequences-flow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+            z-index: 1;
+            animation: glow-line-horizontal 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-line-vertical {
+            0% {
+                background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.2), transparent);
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+            }
+            100% {
+                background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5), transparent);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        @keyframes glow-line-horizontal {
+            0% {
+                background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+            }
+            100% {
+                background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .consequence-step {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: float-card 4s ease-in-out infinite;
+        }
+
+        .consequence-step:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .consequence-step:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .consequence-step:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .consequence-step:nth-child(4) {
+            animation-delay: 3s;
+        }
+
+        @keyframes float-card {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .consequence-step:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(1, 61, 133, 0.4);
+            animation-play-state: paused;
+        }
+
+        .consequence-step:nth-child(1) {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .consequence-step:nth-child(2) {
+            border-color: #ffa726;
+            background: rgba(255, 167, 38, 0.1);
+        }
+
+        .consequence-step:nth-child(3) {
+            border-color: #ffeb3b;
+            background: rgba(255, 235, 59, 0.1);
+        }
+
+        .consequence-step:nth-child(4) {
+            border-color: #ab47bc;
+            background: rgba(171, 71, 188, 0.1);
+        }
+
+        .consequence-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            animation: pulse-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+            }
+        }
+
+        .consequence-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .consequence-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .consequence-number {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffffff, #b3d9ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #013D85;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Слайд 5 - Решения */
+        .solutions-slide {
+            background: linear-gradient(135deg, #013D85 0%, #001a3d 100%);
+        }
+
+        .solutions-title {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            margin-bottom: 80px;
+            color: #fff;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .step-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(1, 61, 133, 0.4);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ffffff, #b3d9ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #013D85;
+        }
+
+        .step-title {
+            font-size: clamp(20px, 3vw, 24px);
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .step-desc {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .step-arrow {
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0 10px;
+        }
+
+        /* Слайд 6 - Заключение */
+        .conclusion-slide {
+            background: linear-gradient(135deg, #013D85 0%, #002a5c 100%);
+        }
+
+        .conclusion-icon {
+            font-size: clamp(80px, 15vw, 120px);
+            margin-bottom: 40px;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .conclusion-title {
+            font-size: clamp(40px, 8vw, 64px);
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .conclusion-text {
+            font-size: clamp(18px, 3vw, 28px);
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+            line-height: 1.4;
+        }
+
+        .conclusion-highlight {
+            font-size: clamp(20px, 4vw, 32px);
+            font-weight: 600;
+            color: #ffffff;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .conclusion-highlight:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(1, 61, 133, 0.4);
+        }
+
+        /* Навигация */
+        .nav-dots {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #ffffff;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .slide-content {
+                padding: 0 30px;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .step-arrow {
+                transform: rotate(90deg);
+            }
+            
+            .problems-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .consequences-flow {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .consequences-flow::before,
+            .consequences-flow::after {
+                display: none;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+        }
+
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            scroll-snap-align: start;
+        }
+
+        body {
+            scroll-snap-type: y mandatory;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-wrapper">
+        <!-- Навигация -->
+        <div class="nav-dots">
+            <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+        </div>
+
+        <!-- Слайд 1: Титульный -->
+        <div class="slide title-slide" id="slide-0">
+            <div class="slide-number">1/6</div>
+            <div class="slide-content">
+                <div class="title-icon bounce-in">⚡</div>
+                <h1 class="title-main scale-in delay-1">КОНФЛИКТ</h1>
+                <p class="title-subtitle fade-in delay-2">Это не ошибка, а сигнал о том, что команде нужно внимание</p>
+            </div>
+        </div>
+
+        <!-- Слайд 2: Сигнал -->
+        <div class="slide signal-slide" id="slide-1">
+            <div class="slide-number">2/6</div>
+            <div class="slide-content">
+                <h2 class="signal-title slide-up">Конфликт — это системное уведомление</h2>
+                <div class="notification-card scale-in delay-1">
+                    <div class="notification-text">
+                        «У нас разрыв в ожиданиях, целях или коммуникации»
+                    </div>
+                </div>
+                <p class="signal-description fade-in delay-2">
+                    Но чаще его просто игнорируют... Кто-то уходит в пассив, кто-то копит обиду, а кто-то взрывается на стендапе. Снаружи — всё по плану, но внутри — напряжение.
+                </p>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Проблемы -->
+        <div class="slide problems-slide" id="slide-2">
+            <div class="slide-number">3/6</div>
+            <div class="slide-content">
+                <h2 class="problems-title slide-up">Почему конфликты игнорируют?</h2>
+                <div class="problems-grid">
+                    <div class="problem-card slide-left delay-1">
+                        <div class="problem-number">1</div>
+                        <div class="problem-icon">🚫</div>
+                        <h3 class="problem-title">Конфликт — табу</h3>
+                        <p class="problem-desc">В культуре «всё должно быть позитивно» нет места сложным разговорам. А без них нет настоящей команды.</p>
+                    </div>
+                    <div class="problem-card slide-up delay-2">
+                        <div class="problem-number">2</div>
+                        <div class="problem-icon">💬</div>
+                        <h3 class="problem-title">Нет навыка диалога</h3>
+                        <p class="problem-desc">Мы спорим — но не слушаем. Смешиваем эмоции и факты. Обсуждаем поведение, а не причины.</p>
+                    </div>
+                    <div class="problem-card slide-right delay-3">
+                        <div class="problem-number">3</div>
+                        <div class="problem-icon">⏳</div>
+                        <h3 class="problem-title">Никто не берёт инициативу</h3>
+                        <p class="problem-desc">Все ждут, что рассосётся само. Но не рассасывается. Проблема усугубляется.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Последствия -->
+        <div class="slide consequences-slide" id="slide-3">
+            <div class="slide-number">4/6</div>
+            <div class="slide-content">
+                <h2 class="consequences-title slide-up">К чему приводит игнорирование конфликтов?</h2>
+                <div class="consequences-flow">
+                    <div class="consequence-step scale-in delay-1">
+                        <div class="consequence-number">1</div>
+                        <div class="consequence-icon">🚫</div>
+                        <h3 class="consequence-title">Решения блокируются</h3>
+                        <p class="consequence-desc">Команда не может принимать важные решения, обсуждения заходят в тупик</p>
+                    </div>
+                    
+                    <div class="consequence-step scale-in delay-2">
+                        <div class="consequence-number">2</div>
+                        <div class="consequence-icon">💔</div>
+                        <h3 class="consequence-title">Доверие разрушается</h3>
+                        <p class="consequence-desc">Люди перестают открыто делиться мнениями, появляются закрытые чаты</p>
+                    </div>
+                    
+                    <div class="consequence-step scale-in delay-3">
+                        <div class="consequence-number">3</div>
+                        <div class="consequence-icon">📉</div>
+                        <h3 class="consequence-title">Мотивация падает</h3>
+                        <p class="consequence-desc">Сотрудники теряют энтузиазм, начинают выгорать и работать формально</p>
+                    </div>
+                    
+                    <div class="consequence-step scale-in delay-4">
+                        <div class="consequence-number">4</div>
+                        <div class="consequence-icon">⚡</div>
+                        <h3 class="consequence-title">Продукт страдает</h3>
+                        <p class="consequence-desc">Качество работы снижается, сроки срываются, клиенты недовольны</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: Решения -->
+        <div class="slide solutions-slide" id="slide-4">
+            <div class="slide-number">5/6</div>
+            <div class="slide-content">
+                <h2 class="solutions-title slide-up">Что делать?</h2>
+                <div class="steps-container">
+                    <div class="step-card scale-in delay-1">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Признать: конфликт — это нормально</h3>
+                        <p class="step-desc">Это не сбой, а этап. Он показывает: у нас есть энергия, но нет ясности.</p>
+                    </div>
+                    <div class="step-arrow fade-in delay-2">→</div>
+                    <div class="step-card scale-in delay-3">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Поднять на поверхность</h3>
+                        <p class="step-desc">Если напряжение есть — его надо обсудить. Не обвиняя, а объясняя что происходит.</p>
+                    </div>
+                    <div class="step-arrow fade-in delay-4">→</div>
+                    <div class="step-card scale-in delay-5">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Модерировать процесс</h3>
+                        <p class="step-desc">Задать вопросы, удержать рамку, помочь перейти от эмоций к сути.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Заключение -->
+        <div class="slide conclusion-slide" id="slide-5">
+            <div class="slide-number">6/6</div>
+            <div class="slide-content">
+                <div class="conclusion-icon bounce-in">🎯</div>
+                <h2 class="conclusion-title scale-in delay-1">Зрелая команда</h2>
+                <p class="conclusion-text fade-in delay-2">
+                    Это не та команда, где нет конфликтов.<br>
+                    А та, где умеют проходить их вместе.
+                </p>
+                <div class="conclusion-highlight slide-up delay-3">
+                    Конфликт — это не ошибка. Это шанс стать сильнее.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Навигация по слайдам
+        function scrollToSlide(index) {
+            const slide = document.getElementById(`slide-${index}`);
+            slide.scrollIntoView({ behavior: 'smooth' });
+            
+            // Обновляем активную точку
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Отслеживание текущего слайда при скролле
+        window.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        });
+
+        // Клавиатурная навигация
+        document.addEventListener('keydown', (e) => {
+            const currentActive = document.querySelector('.nav-dot.active');
+            const currentIndex = Array.from(document.querySelectorAll('.nav-dot')).indexOf(currentActive);
+            
+            if (e.key === 'ArrowDown' && currentIndex < 5) {
+                scrollToSlide(currentIndex + 1);
+            } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+                scrollToSlide(currentIndex - 1);
+            }
+        });
+
+        // Анимации при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Презентация загружена - все элементы видны и анимированы');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972f1338917be4bd',t:'MTc1NTgzMTE1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
